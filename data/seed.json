@@ -1,0 +1,77 @@
+[
+ {
+  "id": 1,
+  "title": "Binary Search",
+  "content": "Binary search finds a target in a sorted array by repeatedly halving the search interval. It runs in logarithmic time and needs random access to elements."
+ },
+ {
+  "id": 2,
+  "title": "Hash Tables",
+  "content": "A hash table maps keys to values using a hash function. Average lookup, insert and delete are constant time; collisions are handled by chaining or open addressing."
+ },
+ {
+  "id": 3,
+  "title": "TCP vs UDP",
+  "content": "TCP is a connection oriented transport protocol with reliable ordered delivery, flow control and congestion control. UDP is connectionless and faster but gives no delivery guarantee."
+ },
+ {
+  "id": 4,
+  "title": "Database Indexing",
+  "content": "A database index, usually a B-tree, speeds up lookups on a column at the cost of extra storage and slower writes. Unique indexes also enforce uniqueness."
+ },
+ {
+  "id": 5,
+  "title": "Process vs Thread",
+  "content": "A process has its own address space while threads share memory inside one process. Threads are cheaper to create but need synchronization such as locks and mutexes."
+ },
+ {
+  "id": 6,
+  "title": "Deadlock",
+  "content": "Deadlock happens when processes wait on each other forever. The four conditions are mutual exclusion, hold and wait, no preemption and circular wait."
+ },
+ {
+  "id": 7,
+  "title": "Inverted Index",
+  "content": "An inverted index maps each term to the list of documents that contain it. Search engines use it to find candidate documents without scanning every document."
+ },
+ {
+  "id": 8,
+  "title": "TF-IDF",
+  "content": "TF-IDF weights a term by how often it appears in a document and how rare it is across the collection. Common words get low weight and distinctive words get high weight."
+ },
+ {
+  "id": 9,
+  "title": "Cosine Similarity",
+  "content": "Cosine similarity measures the angle between two vectors. In information retrieval it compares a query vector with document vectors independent of document length."
+ },
+ {
+  "id": 10,
+  "title": "REST APIs",
+  "content": "REST APIs expose resources over HTTP using methods such as GET, POST, PUT and DELETE. Status codes like 200, 201, 404 and 422 describe the result."
+ },
+ {
+  "id": 11,
+  "title": "Caching",
+  "content": "A cache stores frequently read data in fast memory. LRU eviction removes the least recently used entry. Redis is a popular in memory cache."
+ },
+ {
+  "id": 12,
+  "title": "Load Balancing",
+  "content": "A load balancer spreads incoming requests across several servers using strategies like round robin or least connections, improving throughput and availability."
+ },
+ {
+  "id": 13,
+  "title": "SQL Joins",
+  "content": "An inner join returns matching rows from both tables, a left join keeps every row from the left table, and a full outer join keeps rows from both sides."
+ },
+ {
+  "id": 14,
+  "title": "Dynamic Programming",
+  "content": "Dynamic programming solves problems with overlapping subproblems and optimal substructure by storing results, either top down with memoization or bottom up with tabulation."
+ },
+ {
+  "id": 15,
+  "title": "Graph Traversal",
+  "content": "Breadth first search explores a graph level by level using a queue and finds shortest paths in unweighted graphs. Depth first search uses a stack or recursion."
+ }
+]

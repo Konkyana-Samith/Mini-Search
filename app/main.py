@@ -1,4 +1,5 @@
-
+import json
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -7,13 +8,12 @@ from pydantic import BaseModel, Field
 
 from app.database import Database
 from app.search_engine import SearchEngine
-
-from pathlib import Path
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 
 _SNIPPET_LENGTH = 200
+_SEED_FILE = Path(__file__).resolve().parent.parent / "data" / "seed.json"
 
 
 class DocumentCreate(BaseModel):
@@ -37,6 +37,10 @@ def create_app(db_path: str | Path = "data/minisearch.db") -> FastAPI:
         database = Database(db_path)
         database.initialize()
         engine = SearchEngine(database)
+
+        if os.getenv("SEED_DEMO_DATA") == "1" and not engine.documents and _SEED_FILE.exists():
+            for doc in json.loads(_SEED_FILE.read_text(encoding="utf-8")):
+                engine.add_document(doc["id"], doc["title"], doc["content"])
 
         app.state.database = database
         app.state.engine = engine

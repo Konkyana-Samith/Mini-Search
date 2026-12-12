@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: minisearch
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python -m nltk.downloader -d nltk_data stopwords
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SEED_DEMO_DATA
+        value: "1"
