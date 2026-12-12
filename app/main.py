@@ -89,20 +89,18 @@ def create_app(db_path: str | Path = "data/minisearch.db") -> FastAPI:
         k: int = Query(default=10, ge=1, le=100),
     ):
         engine = request.app.state.engine
-        results = engine.search(q, k=k)
+        results = engine.search_with_documents(q, k=k)
         return {
             "query": q,
             "count": len(results),
             "results": [
                 {
                     "id": document_id,
-                    "title": engine.documents[document_id]["title"],
-                    "snippet": _make_snippet(
-                        engine.documents[document_id]["content"]
-                    ),
+                    "title": document["title"],
+                    "snippet": _make_snippet(document["content"]),
                     "score": score,
                 }
-                for score, document_id in results
+                for score, document_id, document in results
             ],
         }
 

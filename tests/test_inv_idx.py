@@ -32,3 +32,11 @@ def test_get_candidates():
     candidates = index.get_candidates(["machine", "learn"])
 
     assert candidates == {1: 2, 2: 1}
+
+def test_remove_document_with_known_terms():
+    index = InvertedIndex()
+    index.add_document(1, ["python", "java"])
+    index.add_document(2, ["python"])
+    index.remove_document(1, {"python": 1, "java": 1})
+    assert index.get_postings("python") == {2: 1}
+    assert "java" not in index.index

@@ -42,3 +42,10 @@ class Ranker:
                 heapq.heapreplace(heap, (score, document_id))
 
         return sorted(heap, reverse=True)
+
+    def top_k_scores(
+        self,
+        scored: list[tuple[float, int]],
+        k: int = 10,
+    ) -> list[tuple[float, int]]:
+        return heapq.nlargest(k, scored)

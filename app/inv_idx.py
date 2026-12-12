@@ -23,18 +23,15 @@ class InvertedIndex:
 
         self._sorted_terms = None
 
-    def remove_document(self, document_id: int) -> None:
-        empty_terms = []
+    def remove_document(self, document_id: int, terms=None) -> None:
+        for term in list(self.index if terms is None else terms):
+            postings = self.index.get(term)
+            if postings is None:
+                continue
 
-        for term, postings in self.index.items():
-            if document_id in postings:
-                del postings[document_id]
-
+            postings.pop(document_id, None)
             if not postings:
-                empty_terms.append(term)
-
-        for term in empty_terms:
-            del self.index[term]
+                del self.index[term]
 
         self._sorted_terms = None
 

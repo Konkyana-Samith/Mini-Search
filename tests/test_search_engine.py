@@ -192,3 +192,49 @@ def test_short_terms_are_not_expanded():
 def test_unrelated_query_still_returns_nothing():
     engine = _engine_with("Indian food is spicy")
     assert engine.search("xyzabc") == []
+
+
+def test_search_with_documents_returns_document_copies():
+    engine = _engine_with("Indian food is spicy")
+    [(score, document_id, document)] = engine.search_with_documents("indian")
+    assert document_id == 1 and score > 0
+    assert document == {"title": "Doc 1", "content": "Indian food is spicy"}
+
+
+def test_scores_update_after_insert_and_delete():
+    engine = _engine_with("python tutorial", "java tutorial")
+    before = dict((d, s) for s, d in engine.search("python tutorial"))
+    engine.add_document(3, "Doc 3", "rust tutorial")
+    engine.delete_document(3)
+    after = dict((d, s) for s, d in engine.search("python tutorial"))
+    assert before == after
+
+
+def test_concurrent_reads_and_writes_do_not_fail():
+    import threading
+
+    engine = _engine_with(*["python java search index thread"] * 50)
+    errors = []
+
+    def reader():
+        for _ in range(200):
+            try:
+                engine.search_with_documents("python index")
+            except Exception as error:
+                errors.append(error)
+
+    def writer():
+        for n in range(200):
+            try:
+                engine.add_document(1000 + n, "w", "python thread writer")
+                engine.delete_document(1000 + n)
+            except Exception as error:
+                errors.append(error)
+
+    threads = [threading.Thread(target=reader) for _ in range(4)] + [threading.Thread(target=writer)]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+
+    assert errors == []

@@ -95,6 +95,7 @@ Open the local address shown in your terminal. FastAPI's interactive API documen
 ## Run Tests
 
 ```bash
+pip install -r requirements-dev.txt
 pytest
 ```
 
@@ -106,6 +107,20 @@ pytest
 4. TF-IDF represents the importance of terms in documents.
 5. Cosine similarity measures query-document similarity.
 6. Search results are ranked by relevance.
+
+## Performance
+
+Indexing is incremental: an insert or delete only touches that document's own terms. IDF is computed at query time, and document vector norms are cached and recomputed lazily when the index changes. A lock makes reads and writes safe under FastAPI's threadpool.
+
+Measured on a Linux dev machine, Python 3.13, synthetic documents of 40–120 words (`python bench_index.py`):
+
+| Documents | Bulk insert before | Bulk insert after |
+|---|---|---|
+| 1,000 | 5.19 s | 0.65 s |
+| 2,000 | 19.79 s | 1.32 s |
+| 10,000 | — | 7.06 s |
+
+Concurrency stress test, 8 search threads + 2 writer threads for 5 s (`python stress_concurrency.py`): **34,155 errors before, 0 after**.
 
 ## Future Improvements
 
