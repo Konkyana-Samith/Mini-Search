@@ -6,6 +6,7 @@ A lightweight document search engine that retrieves relevant documents using **T
 
 - **Document indexing:** Stores document information and builds an inverted index for efficient retrieval.
 - **Text preprocessing:** Processes text before indexing and searching.
+- **Fuzzy matching:** Prefix expansion (india ↔ indian) and one-edit typo tolerance (databse → database), weighted below exact matches.
 - **Relevance ranking:** Uses TF-IDF and cosine similarity to rank search results.
 - **REST API:** Provides endpoints for document management and search using FastAPI.
 - **Persistent storage:** Uses SQLite to store document data.

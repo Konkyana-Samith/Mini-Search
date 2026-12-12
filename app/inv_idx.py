@@ -1,9 +1,11 @@
+from bisect import bisect_left
 from collections import defaultdict
 
 
 class InvertedIndex:
     def __init__(self):
         self.index = defaultdict(dict)
+        self._sorted_terms = None
 
     def add_document(
         self,
@@ -19,6 +21,8 @@ class InvertedIndex:
         for term, frequency in term_frequency.items():
             self.index[term][document_id] = frequency
 
+        self._sorted_terms = None
+
     def remove_document(self, document_id: int) -> None:
         empty_terms = []
 
@@ -31,6 +35,20 @@ class InvertedIndex:
 
         for term in empty_terms:
             del self.index[term]
+
+        self._sorted_terms = None
+
+    def terms_with_prefix(self, prefix: str) -> list[str]:
+        if self._sorted_terms is None:
+            self._sorted_terms = sorted(self.index)
+
+        terms = self._sorted_terms
+        matches = []
+        i = bisect_left(terms, prefix)
+        while i < len(terms) and terms[i].startswith(prefix):
+            matches.append(terms[i])
+            i += 1
+        return matches
 
     def get_postings(self, term: str) -> dict[int, int]:
         return self.index.get(term, {})

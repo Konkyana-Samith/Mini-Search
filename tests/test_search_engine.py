@@ -156,3 +156,39 @@ def test_delete_nonexistent_document():
 
     assert deleted is False
     assert engine.search("Python") == []
+
+def _engine_with(*contents):
+    engine = SearchEngine()
+    for document_id, content in enumerate(contents, start=1):
+        engine.add_document(document_id, f"Doc {document_id}", content)
+    return engine
+
+
+def test_prefix_match_finds_longer_word():
+    engine = _engine_with("Indian food is spicy", "Cooking requires fresh ingredients")
+    assert [doc for _, doc in engine.search("india")] == [1]
+
+
+def test_prefix_match_finds_shorter_word():
+    engine = _engine_with("India is a large country", "Cooking requires fresh ingredients")
+    assert [doc for _, doc in engine.search("indian")] == [1]
+
+
+def test_exact_match_ranks_above_prefix_match():
+    engine = _engine_with("Indian cuisine and culture", "India cuisine and culture")
+    assert [doc for _, doc in engine.search("india")] == [2, 1]
+
+
+def test_typo_tolerance():
+    engine = _engine_with("Sorting algorithms compared", "Cooking requires fresh ingredients")
+    assert [doc for _, doc in engine.search("algoritm")] == [1]
+
+
+def test_short_terms_are_not_expanded():
+    engine = _engine_with("Python is popular", "Pythonic code is readable")
+    assert engine.expand_term("py") == {}
+
+
+def test_unrelated_query_still_returns_nothing():
+    engine = _engine_with("Indian food is spicy")
+    assert engine.search("xyzabc") == []
